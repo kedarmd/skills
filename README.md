@@ -31,43 +31,57 @@ Examples: "Let's brainstorm this feature locally"; "Implement this goal in the c
 
 ### Workflow at a glance
 
+Blue nodes are invokable skills (named exactly as their skill directories);
+purple nodes represent user input or decisions, and green represents delivery.
+Mode selection and the decision diamonds are workflow logic, not additional skills.
+
 ```mermaid
 flowchart TD
     A["User intent"] --> M["Select or inherit operating mode<br/>Inline · Local · Remote"]
     M --> B{"Direction clear?"}
-    B -->|No| C["brainstorm<br/>Explore, challenge, recommend"]
+    B -->|No| C["Skill: brainstorm<br/>Explore options, challenge assumptions,<br/>recommend and refine the approach"]
     C --> D["Agreed goal and authorization"]
     B -->|Yes| D
     D --> E{"Transfer needed?"}
+    E -->|Yes| H["Skill: handoff<br/>Transfer goal and constraints via<br/>inline brief, local file or authorized issue"]
     E -->|No| I
-    E -->|Yes| H["handoff<br/>Inline brief · Private local file · Authorized issue"]
     H --> I
 
     subgraph EXEC["Autonomous execution"]
-        I["implement<br/>Scoped discovery, code and tests"]
-        I --> R["review<br/>Independent when warranted"]
-        R --> V["verify<br/>Actual behavior and regressions"]
-        V --> Q{"Blocking finding or failed check?"}
-        Q -->|Yes| F["debug / fix<br/>Evidence-driven, bounded retries"]
+        I["Skill: implement<br/>Discover relevant code, implement,<br/>test and safely remove obsolete code"]
+        I --> R["Skill: review<br/>Inspect the actual diff and identify defects,<br/>regressions and unnecessary complexity"]
+        R --> Q{"Blocking review findings?"}
+        Q -->|Yes — valid and in scope| I
+        Q -->|No| V["Skill: verify<br/>Check acceptance criteria, runtime behavior<br/>and regression evidence"]
+        V --> T{"Verification successful?"}
+        T -->|Failure| F["Skill: debug<br/>Reproduce, diagnose root cause,<br/>test hypotheses and targeted fixes"]
         F -->|Progress| I
     end
 
-    Q -->|No| U{"Human acceptance required?"}
+    T -->|Yes| U{"Human acceptance required?"}
     U -->|Yes| P["Human feedback or approval"]
     P -->|In-scope feedback| I
     P -->|Approved| Z["Authorized delivery<br/>Local changes or pull request"]
     U -->|No| Z
-    F -->|Stalled or unsafe| X["Escalate with evidence and options"]
+    F -->|Repeated failure or unsafe approach| X["Escalate to user<br/>Evidence, alternatives and recommendation"]
+    Q -->|Repeated failure or scope change| X
     I -->|Material decision needed| X
+    T -->|Blocked or unavailable| X
     X -->|User authorizes next step| I
 
     classDef human fill:#e9d5ff,stroke:#7c3aed,color:#312e81
-    classDef execution fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef delivery fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,C,D,P,X human
-    class I,R,V,F execution
+    class A,D,P,X human
+    class C,H,I,R,V,F skill
     class Z delivery
 ```
+
+The `implement` skill owns the execution loop: it uses or delegates review,
+verification and debugging as needed. Independent review is performed in a
+fresh context when warranted and available; otherwise self-review is disclosed.
+The shared engineering instructions apply throughout, including YAGNI,
+safe cleanup, bounded retries, and preservation of accepted work.
 
 This is an adaptive route, not a mandatory pipeline: a small change can go
 straight to implementation and proportionate checks, and every skill can be
