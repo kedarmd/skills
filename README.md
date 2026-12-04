@@ -8,10 +8,118 @@ Copilot, and other agents implementing the open skills format.
 |---|---|
 | [pr-review](pr-review/SKILL.md) | Rigorous, evidence-based review of a PR, commit range, or local changes via `git` + `gh`, with a self-contained HTML report |
 | [design-engineer](design-engineer/SKILL.md) | Tool-agnostic product UI design and design-system governance for new and existing products, with approval gates and layout verification |
+| [orient](orient/SKILL.md) | Mandatory intent, authority and operating mode check |
+| [brainstorm](brainstorm/SKILL.md) | Collaborative exploration, recommendations and decisions |
+| [handoff](handoff/SKILL.md) | Inline, local or authorized remote goal transfer |
+| [implement](implement/SKILL.md) | Autonomous scoped implementation and validation |
+| [debug](debug/SKILL.md) | Evidence-driven diagnosis and bounded retries |
+| [review](review/SKILL.md) | Lightweight independent local or PR review |
+| [verify](verify/SKILL.md) | Acceptance criteria, runtime evidence and regression checks |
+
+## Adaptive engineering workflow
+
+Understand before acting, think together, execute autonomously, intervene when it matters. The seven engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation.
+
+Every engineering skill establishes or reuses orientation before proceeding. Choose or inherit an operating mode at the start; ask once if it is undecided and coordination matters (including substantive brainstorming). For clear low-risk work, default safely to inline without a question. Keep the selected mode throughout the session/delegation unless explicitly changed. An explicitly configured project preference may apply to future sessions if available; no hidden persistence is assumed.
+
+| Mode | Goal / handoff | Delivery |
+|---|---|---|
+| Inline | Conversation / direct transfer | Local changes, no task files or remote writes |
+| Local | Private temporary file when needed | Local diff/review/tests, no remote writes |
+| Remote | Authorized issue or ticket | Authorized issue/PR actions; no implicit push or merge |
+
+Examples: "Let's brainstorm this feature locally"; "Implement this goal in the current session"; "Create a local handoff for a fresh session"; "Implement issue #42 and raise a PR"; "Review my uncommitted changes". Mode is independent of complexity and does not override permissions. Local mode is not a guarantee of offline model processing; use only employer-approved tools for work code.
+
+### Workflow at a glance
+
+Blue nodes are invokable skills (named exactly as their skill directories);
+purple nodes represent user input or decisions, and green represents delivery.
+Decision diamonds are workflow logic, not additional skills.
+
+```mermaid
+flowchart TD
+    A["User request or any invoked skill"] --> O["Skill: orient (mandatory check)<br/>Establish or reuse intent, authority and mode"]
+    O --> M{"Mode established or safely inferable?"}
+    M -->|No, choice matters| P0["User selects mode<br/>Inline · Local · Remote"]
+    P0 --> O
+    M -->|Yes| B{"Requested activity?"}
+    B -->|Explore| C["Skill: brainstorm<br/>Research, challenge, recommend and refine"]
+    C -->|User authorizes execution| O
+    B -->|Implementation| D{"Goal and authority clear?"}
+    D -->|Material uncertainty| C
+    D -->|Yes| E{"Transfer needed?"}
+    E -->|Yes| H["Skill: handoff<br/>Inline brief, private local file<br/>or authorized issue"]
+    E -->|No| I
+    H --> I
+    B -->|Standalone task| S["Requested skill only<br/>handoff, debug, review or verify"]
+
+    subgraph EXEC["Autonomous execution"]
+        I["Skill: implement<br/>Scoped discovery, code, tests and safe cleanup"]
+        I --> R["Skill: review<br/>Inspect diff for defects and regressions"]
+        R --> Q{"Blocking review findings?"}
+        Q -->|Valid and in scope| I
+        Q -->|No| V["Skill: verify<br/>Check original intent, behavior and regressions"]
+        V --> T{"Verification successful?"}
+        T -->|Failure| F["Skill: debug<br/>Diagnose root cause, test hypotheses and fixes"]
+        F -->|Progress| I
+    end
+
+    T -->|Yes| U{"Human acceptance required?"}
+    U -->|Yes| P["Human feedback or approval"]
+    P -->|In-scope feedback| I
+    P -->|Approved| Z["Authorized delivery<br/>Local changes or pull request"]
+    U -->|No| Z
+    F -->|Stalled or unsafe| X["Escalate to user<br/>Evidence, options and recommendation"]
+    Q -->|Repeated failure or scope change| X
+    I -->|Intent conflict or material decision| X
+    T -->|Blocked or unavailable| X
+    X -->|Authorized next step| O
+
+    classDef human fill:#e9d5ff,stroke:#7c3aed,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef delivery fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,P0,P,X human
+    class O,C,H,I,R,V,F,S skill
+    class Z delivery
+```
+
+`orient` is a shared prerequisite, not a coordinator. Every skill can be an
+entry point; the calling agent checks orientation directly or delegates a
+read-only assessment when useful. It reuses established intent and mode
+rather than asking again. Clear tasks do not require confirmation or a new
+subagent. If orient is not installed, the caller performs the same checks.
+Brainstorming can start with an open problem; implementation requires a
+sufficiently clear goal and authorization. A transition from discussion to
+implementation, or a material intent conflict, refreshes the affected
+orientation. The primary agent owns all user questions.
+
+The `implement` skill owns the execution loop: it uses or delegates review,
+verification and debugging as needed. Independent review is performed in a
+fresh context when warranted and available; otherwise self-review is disclosed.
+The shared engineering instructions apply throughout, including YAGNI,
+safe cleanup, bounded retries, and preservation of accepted work.
+
+This is an adaptive route, not a mandatory pipeline: a small change can go
+straight to implementation and proportionate checks, and every skill can be
+invoked independently. Brainstorming does not authorize code changes.
+The selected mode is inherited across handoffs, delegation and retries; only
+the user can change it. Review and verification do not grant publication or
+merge permission.
+
+### Optional shared instructions
+
+Review [instructions/AGENTS.md](instructions/AGENTS.md) and manually merge the relevant defaults into your agent's global instructions using its supported location (for example ~/.codex/AGENTS.md for Codex). Do not replace existing instructions blindly. The installer does not modify global instructions. The repository root AGENTS.md governs development of this collection, not your other projects. Skills include their own essential operating boundaries and work without the global file.
+
+### Trial without changing your existing installation
+
+From a checkout of the intended revision, run `bash install.sh --local --dir /path/to/disposable/skills` with a new empty directory, then configure a disposable agent/session to read that directory using its supported settings. To adopt a reviewed revision, check it out locally and explicitly install; the normal installer tracks main by default and replaces matching installed directories when rerun. No automatic update is introduced here.
+
+Use [behavior evaluations](evals/README.md) on disposable projects; structural validation does not establish agent behavior. Existing design-engineer and pr-review remain unchanged.
 
 ## Requirements
 
 - `bash`, `git`, `curl` (for the one-line install below)
+- The new skills require only the relevant agent capabilities; GitHub tooling is needed only for authorized remote operations. Local review does not require `gh`.
 - Using `pr-review` additionally needs `git` and [`gh`](https://cli.github.com/) (GitHub CLI) with auth configured (`gh auth status`)
 
 ## Install
@@ -82,6 +190,16 @@ rm -rf ~/.cache/agent-skills/repo      # cached clone (stops updates)
 
 ```text
 install.sh            # installer (this file's commands live here)
+AGENTS.md             # development rules for this collection
+instructions/AGENTS.md # optional global engineering defaults
+orient/SKILL.md       # intent, authority and mode
+brainstorm/SKILL.md   # collaborative exploration
+handoff/SKILL.md      # goal transfer
+implement/SKILL.md    # execution ownership
+debug/SKILL.md        # bounded diagnosis and recovery
+review/SKILL.md       # independent code review
+verify/SKILL.md       # outcome verification
+evals/README.md       # behavioral evaluation protocol
 pr-review/
 ├── SKILL.md          # the only user-invokable skill
 ├── stages/           # internal stage files, loaded only via SKILL.md
