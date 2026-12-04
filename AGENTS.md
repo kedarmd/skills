@@ -4,6 +4,6 @@ Each top-level directory with SKILL.md is a separately installable skill. Keep r
 
 - Follow YAGNI: no orchestration service, database, external skill dependency or mandatory project setup.
 - Prefer concise behavioral instructions and progressive disclosure over rigid templates. Skills must work independently and degrade honestly when tools or subagents are unavailable.
-- Preserve the inline/local/remote contract in instructions/AGENTS.md across the new skills. Do not confuse mode with authorization or task complexity.
+- Preserve the mandatory orientation and inline/local/remote contract in instructions/AGENTS.md across the seven engineering skills. Keep the standalone fallback aligned; orient is a shared prerequisite, not a coordinator. Do not confuse mode with authorization or task complexity.
 - Update README for changed usage. Do not automatically overwrite users' global instructions or install skills without their consent.
 - Evaluate behavior using evals/README.md. A structural check is not a live behavioral pass. Protect existing functionality and report actual verification limits.

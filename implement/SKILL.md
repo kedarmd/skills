@@ -6,6 +6,8 @@ description: >-
 
 # Implement
 
+Before proceeding, apply the mandatory orientation and operating boundary below. Reuse established context; do not start another orientation cycle unless it materially changes.
+
 Own the outcome, not just the plan. Read the goal and applicable project instructions. Inspect the current tree/status, relevant code/tests and existing changes; use authorized issue or PR reads if relevant. No full-project onboarding. Clarify only uncertainty that materially affects correctness, scope or authority. If goal is discussion-only, do not edit.
 
 ## Execute
@@ -18,7 +20,7 @@ Own the outcome, not just the plan. Read the goal and applicable project instruc
 ## Review and verify
 
 - Self-review the actual diff for correctness, regressions, scope, maintainability and safe removal. For substantial, high-risk or explicitly requested independent review, delegate to a fresh read-only reviewer with the original goal, exact revision/diff and mode, not your conclusions. Use review/verify skills if available; otherwise apply these contracts. If independent delegation is unavailable, report self-review as such; do not claim independence or waive a required gate.
-- Validate findings against the code; resolve valid in-scope blockers automatically, then re-review affected changes and re-run relevant tests. Escalate architectural/scope changes, disputed material trade-offs or stalled progress. Do not simply forward routine findings to the user.
+- Validate findings against the code; resolve valid in-scope blockers automatically, then re-review affected changes and re-run relevant tests. Escalate architectural/scope changes, disputed material trade-offs or stalled progress. Reorient before changing the agreed objective or authority; do not substitute a weaker goal. Do not simply forward routine findings to the user.
 - Run relevant build/type/lint/test checks and actual runtime verification where needed; use the verify contract. Tests must exercise actual behavior where feasible; do not weaken assertions to pass. Separate new/pre-existing failures, not-run checks, unavailable capabilities and required user acceptance.
 
 ## Deliver
@@ -27,8 +29,12 @@ Update existing project documentation only if the real change warrants it (e.g. 
 
 Report the implemented outcome, relevant verification evidence, limitations and any needed manual acceptance. Completion means the agreed goal is satisfied with adequate evidence; otherwise say partial/blocked/awaiting acceptance. Do not stop at a plan when implementation is authorized and feasible.
 
-## Operating boundary
+## Mandatory orientation and operating boundary
 
-Resolve the mode from explicit user direction, the established session mode, an explicitly configured project default, then clear request intent; otherwise use inline. Ask only if an unresolved choice affects the work. Inline: conversation/direct delegation, no task files or remote writes. Local: local work and private temporary handoffs, no remote writes. Remote: coordinate via authorized issues/PRs. Remote mode alone does not grant permission to publish, push, edit tickets or merge; follow the user's specific authorization and project rules. Authorized remote reads are distinct from writes. Never send workplace data to unapproved tools.
+Before starting the requested activity, establish or reuse intent (objective, expected outcome, scope, constraints), authority (discuss, investigate, implement, transfer or publish) and operating mode. Consult the installed `orient` skill if available; reuse a valid result for the current activity instead of restarting discovery. If unavailable, perform these checks yourself. Orientation is read-only and mandatory; separate subagents and formal artifacts are not. If delegating orientation, pass only the relevant context; the primary agent validates the assessment and owns any user questions. Do not recursively invoke orientation from itself.
 
-Keep the selected mode for the session (or explicitly configured project), inherit it in every delegation/handoff, and change it only on user instruction. Do not migrate, publish or delete prior artifacts on a mode change. No onboarding or session files are required.
+Resolve mode in order: explicit user direction, established session mode, explicitly configured project default, then clear request intent. If still undecided, ask once when coordination matters (including a new substantive brainstorming session); for a clear low-risk task that does not need a choice, default to inline and establish it without a question. Do not ask again if mode is already established. Inline: conversation/direct delegation, no task files or remote writes. Local: local work and private temporary handoffs, no remote writes. Remote: coordinate via authorized issues/PRs. Mode alone does not grant permission to publish, push, edit tickets or merge; specific user authorization and project/security rules apply. Authorized remote reads are distinct from writes. Never send workplace data to unapproved tools.
+
+Intent need only be clear enough for the requested activity: exploration can begin with an open problem, but consequential implementation requires an agreed outcome, material constraints and implementation authority. Resolve technical uncertainty through relevant authorized read-only discovery before asking; ask the user only for material choices or missing authority. Never infer permission to change code from agreement with an idea, or permission to publish from an issue or handoff. If uncertainty blocks only part of the task, continue safe authorized work. Do not silently narrow the agreed goal to accommodate implementation difficulty.
+
+Inherit established intent, mode, scope and permissions in every delegation/handoff; change mode only on explicit user direction. Reassess affected intent when new evidence, feedback or a transition in activity changes the goal or authority. Do not repeat orientation for unchanged work. A project-level preference applies to later sessions only if available through an approved existing instruction/configuration or transferred context; do not claim persistence that does not exist. Do not migrate, publish or delete prior artifacts on mode change. No onboarding or persistent session files.
