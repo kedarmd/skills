@@ -29,6 +29,53 @@ Choose an operating mode at the start or infer it from clear intent; otherwise d
 
 Examples: "Let's brainstorm this feature locally"; "Implement this goal in the current session"; "Create a local handoff for a fresh session"; "Implement issue #42 and raise a PR"; "Review my uncommitted changes". Mode is independent of complexity and does not override permissions. Local mode is not a guarantee of offline model processing; use only employer-approved tools for work code.
 
+### Workflow at a glance
+
+```mermaid
+flowchart TD
+    A["User intent"] --> M["Select or inherit operating mode<br/>Inline · Local · Remote"]
+    M --> B{"Direction clear?"}
+    B -->|No| C["brainstorm<br/>Explore, challenge, recommend"]
+    C --> D["Agreed goal and authorization"]
+    B -->|Yes| D
+    D --> E{"Transfer needed?"}
+    E -->|No| I
+    E -->|Yes| H["handoff<br/>Inline brief · Private local file · Authorized issue"]
+    H --> I
+
+    subgraph EXEC["Autonomous execution"]
+        I["implement<br/>Scoped discovery, code and tests"]
+        I --> R["review<br/>Independent when warranted"]
+        R --> V["verify<br/>Actual behavior and regressions"]
+        V --> Q{"Blocking finding or failed check?"}
+        Q -->|Yes| F["debug / fix<br/>Evidence-driven, bounded retries"]
+        F -->|Progress| I
+    end
+
+    Q -->|No| U{"Human acceptance required?"}
+    U -->|Yes| P["Human feedback or approval"]
+    P -->|In-scope feedback| I
+    P -->|Approved| Z["Authorized delivery<br/>Local changes or pull request"]
+    U -->|No| Z
+    F -->|Stalled or unsafe| X["Escalate with evidence and options"]
+    I -->|Material decision needed| X
+    X -->|User authorizes next step| I
+
+    classDef human fill:#e9d5ff,stroke:#7c3aed,color:#312e81
+    classDef execution fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef delivery fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,C,D,P,X human
+    class I,R,V,F execution
+    class Z delivery
+```
+
+This is an adaptive route, not a mandatory pipeline: a small change can go
+straight to implementation and proportionate checks, and every skill can be
+invoked independently. Brainstorming does not authorize code changes.
+The selected mode is inherited across handoffs, delegation and retries; only
+the user can change it. Review and verification do not grant publication or
+merge permission.
+
 ### Optional shared instructions
 
 Review [instructions/AGENTS.md](instructions/AGENTS.md) and manually merge the relevant defaults into your agent's global instructions using its supported location (for example ~/.codex/AGENTS.md for Codex). Do not replace existing instructions blindly. The installer does not modify global instructions. The repository root AGENTS.md governs development of this collection, not your other projects. Skills include their own essential operating boundaries and work without the global file.
