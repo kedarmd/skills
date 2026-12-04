@@ -18,7 +18,7 @@ Copilot, and other agents implementing the open skills format.
 
 ## Adaptive engineering workflow
 
-Understand before acting, think together, execute autonomously, intervene when it matters. The seven engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation.
+Understand before acting, think together, execute autonomously, intervene when it matters. The seven engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation. Once execution is authorized, the primary agent automatically composes the remaining skills toward the goal; users do not need to invoke each step.
 
 Every engineering skill establishes or reuses orientation before proceeding. Choose or inherit an operating mode at the start; ask once if it is undecided and coordination matters (including substantive brainstorming). For clear low-risk work, default safely to inline without a question. Keep the selected mode throughout the session/delegation unless explicitly changed. An explicitly configured project preference may apply to future sessions if available; no hidden persistence is assumed.
 
@@ -44,16 +44,22 @@ flowchart TD
     P0 --> O
     M -->|Yes| B{"Requested activity?"}
     B -->|Explore| C["Skill: brainstorm<br/>Research, challenge, recommend and refine"]
-    C -->|User authorizes execution| O
+    C --> G{"Direction agreed and<br/>execution authorized?"}
+    G -->|More exploration needed| C
+    G -->|Agreed, discussion only| W["Return agreed direction<br/>Wait for execution request"]
+    G -->|Yes, including prior conditional approval| O
+    W -->|User requests execution| O
     B -->|Implementation| D{"Goal and authority clear?"}
     D -->|Material uncertainty| C
     D -->|Yes| E{"Transfer needed?"}
     E -->|Yes| H["Skill: handoff<br/>Inline brief, private local file<br/>or authorized issue"]
     E -->|No| I
-    H --> I
+    H --> J{"Execution requested and<br/>receiver available?"}
+    J -->|Yes, continue automatically| I
+    J -->|Handoff only or receiver unavailable| K["Return handoff reference<br/>and next instruction"]
     B -->|Standalone task| S["Requested skill only<br/>handoff, debug, review or verify"]
 
-    subgraph EXEC["Autonomous execution"]
+    subgraph EXEC["Automatic execution loop — owned by implement"]
         I["Skill: implement<br/>Scoped discovery, code, tests and safe cleanup"]
         I --> R["Skill: review<br/>Inspect diff for defects and regressions"]
         R --> Q{"Blocking review findings?"}
@@ -78,9 +84,9 @@ flowchart TD
     classDef human fill:#e9d5ff,stroke:#7c3aed,color:#312e81
     classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef delivery fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,P0,P,X human
+    class A,P0,W,P,X human
     class O,C,H,I,R,V,F,S skill
-    class Z delivery
+    class Z,K delivery
 ```
 
 `orient` is a shared prerequisite, not a coordinator. Every skill can be an
@@ -93,7 +99,7 @@ sufficiently clear goal and authorization. A transition from discussion to
 implementation, or a material intent conflict, refreshes the affected
 orientation. The primary agent owns all user questions.
 
-The `implement` skill owns the execution loop: it uses or delegates review,
+The `implement` skill owns the execution loop: it automatically uses or delegates review,
 verification and debugging as needed. Independent review is performed in a
 fresh context when warranted and available; otherwise self-review is disclosed.
 The shared engineering instructions apply throughout, including YAGNI,
@@ -105,6 +111,21 @@ invoked independently. Brainstorming does not authorize code changes.
 The selected mode is inherited across handoffs, delegation and retries; only
 the user can change it. Review and verification do not grant publication or
 merge permission.
+
+### Automatic skill transitions
+
+- **Explore only:** "Let's brainstorm how to improve caching. Use local mode." Collaborate and return the agreed direction without changing code.
+- **Explore then execute:** "Let's agree on a caching approach, then implement it. Use local mode." Once the direction is agreed, refresh execution authority and proceed automatically.
+- **Direct execution:** "Implement this issue and raise a PR." Establish intent and permission, then implement, review, fix and verify without separate commands.
+- **Standalone:** "Review my uncommitted changes." Return findings without automatically fixing or publishing anything.
+
+The primary agent owns the outcome. Handoff is only needed for real transfer;
+same-session work continues directly. If a receiving agent is available and
+transfer is authorized, delegate automatically when appropriate; otherwise
+provide a continuation instruction and disclose the boundary. Agreement alone
+does not authorize execution unless conditional execution authority was already
+granted and its condition is satisfied. Automation is agent behavior guidance,
+not a scheduler or guarantee of background execution.
 
 ### Optional shared instructions
 

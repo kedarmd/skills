@@ -6,7 +6,7 @@ description: >-
 
 # Orient
 
-A read-only shared prerequisite, not onboarding or a workflow coordinator. Run in the calling agent or a read-only subagent when independent assessment is useful. Do not invoke yourself, brainstorm or other execution skills recursively. Do not create files, issues, commits or project registrations. Do not implement. The calling agent owns the conversation and subsequent actions.
+A read-only shared prerequisite, not onboarding or a workflow coordinator. Run in the calling agent or a read-only subagent when independent assessment is useful. Do not invoke yourself, brainstorm or other execution skills recursively. Do not create files, issues, commits or project registrations. Do not implement. The calling agent owns the conversation and subsequent actions. The automatic transition contract below governs the caller, not orient itself: orient returns readiness and the next allowed activity, without dispatching skills.
 
 ## Establish or reuse
 
@@ -18,9 +18,17 @@ A read-only shared prerequisite, not onboarding or a workflow coordinator. Run i
 
 ## Return to the caller
 
-Give a concise in-context assessment: objective and expected outcome; scope/constraints; activity and authorized actions; mode, scope and source; unresolved material questions/assumptions; readiness for this activity (ready, needs decision, or blocked, with safe next step). No mandatory schema, file or report. A ready assessment for brainstorming does not mean ready to implement. A clear low-risk direct request needs no user confirmation, separate agent or narrated ceremony.
+Give a concise in-context assessment: objective and expected outcome; scope/constraints; activity and authorized actions; mode, scope and source; unresolved material questions/assumptions; readiness for this activity (ready, needs decision, or blocked, with safe next step). No mandatory schema, file or report. A ready assessment for brainstorming does not mean ready to implement. Record whether execution is unauthorized, authorized now, or conditionally authorized after a specific agreement; record the condition and whether it is satisfied. Report handoff/delivery limits separately. A clear low-risk direct request needs no user confirmation, separate agent or narrated ceremony.
 
 Reorient only the affected parts when the user changes direction, authority or mode, an activity transitions, or new evidence exposes an intent conflict. Preserve prior decisions and acceptance criteria until the user changes them. If the user declines or a material decision remains unresolved, stop only the dependent activity and explain the blocker. Do not silently substitute a different goal.
+
+## Automatic transitions and ownership
+
+The primary agent owns the authorized outcome, not just the invoked skill. Automatically compose the next applicable skill when the goal requires it; load its instructions or delegate when supported, otherwise apply equivalent behavior directly. Do not require user-invoked commands, routine approvals, new sessions or handoff artifacts between steps. Standalone requests (including review-only, investigation-only, verification-only and handoff-only) end at their requested outcome. Do not widen authority just because another skill would normally follow.
+
+After brainstorming, distinguish agreement with an idea from permission to execute. When implementation is authorized, including advance conditional authorization whose condition is satisfied, refresh orientation and proceed automatically. If discussion alone was requested, return the agreed direction and await authorization. Transfer only when necessary and authorized in the established mode. If an authorized receiving agent is available with workspace access, continue automatically; otherwise return the handoff reference and next instruction and disclose the boundary. Do not claim execution or launch concurrent agents against the same working tree without safe isolation.
+
+Implementation automatically includes proportionate review, verification, valid in-scope fixes and bounded debugging, followed by authorized delivery. Delegated specialists return evidence to the primary agent, not a competing execution loop or independent publication. Preserve intent, mode and permissions. Escalate material decisions, missing capabilities or authority, required human acceptance and retry limits; stop only affected work. Report actual completion or specific blockers, not merely completion of an intermediate skill. Never infer publication, merge or acceptance authority.
 
 ## Mandatory orientation and operating boundary
 

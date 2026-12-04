@@ -8,7 +8,7 @@ description: >-
 
 Before proceeding, apply the mandatory orientation and operating boundary below. Reuse established context; do not start another orientation cycle unless it materially changes.
 
-Own the outcome, not just the plan. Read the goal and applicable project instructions. Inspect the current tree/status, relevant code/tests and existing changes; use authorized issue or PR reads if relevant. No full-project onboarding. Clarify only uncertainty that materially affects correctness, scope or authority. If goal is discussion-only, do not edit.
+Own the outcome, not just the plan. Automatically compose review, verify and debug as needed; do not wait for the user to invoke them. The primary agent owns the loop even when work is delegated. Read the goal and applicable project instructions. Inspect the current tree/status, relevant code/tests and existing changes; use authorized issue or PR reads if relevant. No full-project onboarding. Clarify only uncertainty that materially affects correctness, scope or authority. If goal is discussion-only, do not edit.
 
 ## Execute
 
@@ -21,13 +21,21 @@ Own the outcome, not just the plan. Read the goal and applicable project instruc
 
 - Self-review the actual diff for correctness, regressions, scope, maintainability and safe removal. For substantial, high-risk or explicitly requested independent review, delegate to a fresh read-only reviewer with the original goal, exact revision/diff and mode, not your conclusions. Use review/verify skills if available; otherwise apply these contracts. If independent delegation is unavailable, report self-review as such; do not claim independence or waive a required gate.
 - Validate findings against the code; resolve valid in-scope blockers automatically, then re-review affected changes and re-run relevant tests. Escalate architectural/scope changes, disputed material trade-offs or stalled progress. Reorient before changing the agreed objective or authority; do not substitute a weaker goal. Do not simply forward routine findings to the user.
-- Run relevant build/type/lint/test checks and actual runtime verification where needed; use the verify contract. Tests must exercise actual behavior where feasible; do not weaken assertions to pass. Separate new/pre-existing failures, not-run checks, unavailable capabilities and required user acceptance.
+- Automatically invoke verify (or apply its contract) and run relevant build/type/lint/test checks and actual runtime verification where needed. Failed checks trigger scoped debugging and repair, followed by affected review and verification, within established retry boundaries. Tests must exercise actual behavior where feasible; do not weaken assertions to pass. Separate new/pre-existing failures, not-run checks, unavailable capabilities and required user acceptance.
 
 ## Deliver
 
 Update existing project documentation only if the real change warrants it (e.g. an approved architecture decision). No persistent task/session files. Leave a clean, reviewable scoped diff and preserve unrelated work. Deliver in the chosen mode; publication, commit and merge permissions are distinct. Commit only when authorized by the request or established project conventions; push/PR/issue mutations require scoped authorization. Never merge unless explicitly authorized.
 
 Report the implemented outcome, relevant verification evidence, limitations and any needed manual acceptance. Completion means the agreed goal is satisfied with adequate evidence; otherwise say partial/blocked/awaiting acceptance. Do not stop at a plan when implementation is authorized and feasible.
+
+## Automatic transitions and ownership
+
+The primary agent owns the authorized outcome, not just the invoked skill. Automatically compose the next applicable skill when the goal requires it; load its instructions or delegate when supported, otherwise apply equivalent behavior directly. Do not require user-invoked commands, routine approvals, new sessions or handoff artifacts between steps. Standalone requests (including review-only, investigation-only, verification-only and handoff-only) end at their requested outcome. Do not widen authority just because another skill would normally follow.
+
+After brainstorming, distinguish agreement with an idea from permission to execute. When implementation is authorized, including advance conditional authorization whose condition is satisfied, refresh orientation and proceed automatically. If discussion alone was requested, return the agreed direction and await authorization. Transfer only when necessary and authorized in the established mode. If an authorized receiving agent is available with workspace access, continue automatically; otherwise return the handoff reference and next instruction and disclose the boundary. Do not claim execution or launch concurrent agents against the same working tree without safe isolation.
+
+Implementation automatically includes proportionate review, verification, valid in-scope fixes and bounded debugging, followed by authorized delivery. Delegated specialists return evidence to the primary agent, not a competing execution loop or independent publication. Preserve intent, mode and permissions. Escalate material decisions, missing capabilities or authority, required human acceptance and retry limits; stop only affected work. Report actual completion or specific blockers, not merely completion of an intermediate skill. Never infer publication, merge or acceptance authority.
 
 ## Mandatory orientation and operating boundary
 
