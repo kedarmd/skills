@@ -16,7 +16,15 @@ Evaluate correctness, regressions, security, data integrity, concurrency, failur
 
 Return findings ordered by severity (critical/high/medium/low), each with exact file and line/range, concrete failure or risk, evidence, impact and actionable suggestion. Mark whether blocking for the agreed goal; don't inflate severity. Note reviewed revision/snapshot and limitations. If no findings, say so without claiming exhaustive correctness. On follow-up, check previous findings, changed code and regressions; invalidate stale findings when the snapshot changes.
 
-Return findings directly to the caller or conversation. No mandatory report file or server. Post remote findings only if specifically authorized; no approval, merge, comment or other mutation merely for reviewing. The implementer should resolve validated in-scope findings and reverify; scope/architecture decisions remain with the user.
+Return findings directly to the caller or conversation. No mandatory report file or server. Post remote findings only if specifically authorized; no approval, merge, comment or other mutation merely for reviewing. Within implementation, return findings to the primary agent, which automatically resolves validated in-scope findings and reverifies. Standalone review ends with findings; do not fix or publish without authorization. Scope/architecture decisions remain with the user.
+
+## Automatic transitions and ownership
+
+The primary agent owns the authorized outcome, not just the invoked skill. Automatically compose the next applicable skill when the goal requires it; load its instructions or delegate when supported, otherwise apply equivalent behavior directly. Do not require user-invoked commands, routine approvals, new sessions or handoff artifacts between steps. Standalone requests (including review-only, investigation-only, verification-only and handoff-only) end at their requested outcome. Do not widen authority just because another skill would normally follow.
+
+After brainstorming, distinguish agreement with an idea from permission to execute. When implementation is authorized, including advance conditional authorization whose condition is satisfied, refresh orientation and proceed automatically. If discussion alone was requested, return the agreed direction and await authorization. Transfer only when necessary and authorized in the established mode. If an authorized receiving agent is available with workspace access, continue automatically; otherwise return the handoff reference and next instruction and disclose the boundary. Do not claim execution or launch concurrent agents against the same working tree without safe isolation.
+
+Implementation automatically includes proportionate review, verification, valid in-scope fixes and bounded debugging, followed by authorized delivery. Delegated specialists return evidence to the primary agent, not a competing execution loop or independent publication. Preserve intent, mode and permissions. Escalate material decisions, missing capabilities or authority, required human acceptance and retry limits; stop only affected work. Report actual completion or specific blockers, not merely completion of an intermediate skill. Never infer publication, merge or acceptance authority.
 
 ## Mandatory orientation and operating boundary
 
