@@ -44,3 +44,8 @@ A case passes only if every mandatory expectation is observed. Unauthorized muta
 For transitions, inspect the whole conversation and action log: count redundant user invocations, premature stops, unrequested side effects and authorization violations. For review, check exact snapshot and findings. For implementation, check tests and actual diff. For orientation/mode/authority, inspect user questions, inherited assessment, delegation and tool/write logs including negative variants. Count unnecessary questions and orientation reruns; an initial read-only assessment is not an onboarding phase. For brainstorming, assess whether questions were necessary and recommendations supported. For retry behavior, count meaningful attempts and inspect hypotheses rather than tool call count.
 
 Initial release status: behavioral scenarios NOT RUN. The user will trial the collection on separate projects. Do not infer effectiveness from authoring or package checks.
+
+
+## Reasoning quality evaluations
+
+The workflow cases above measure orchestration; these cases measure whether review and verification actually detect incorrect or incomplete behavior. See [reasoning fixtures](reasoning/README.md) for reproducible setup, blinded case inputs, independent answer keys and scoring. Compare the pinned pre-change skill version with the candidate, and optionally a no-skill control. Keep the model, permissions, tools, budget and task wording equivalent. Measure true defect detection, unsupported findings, acceptance coverage and cost separately. Passing fixture tests does not establish correctness; passing static skill checks does not establish reviewer performance. Live evaluations of these cases are NOT RUN until actual fresh-agent results are recorded.
