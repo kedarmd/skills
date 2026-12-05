@@ -64,7 +64,7 @@ flowchart TD
         I --> R["Skill: review<br/>Inspect diff for defects and regressions"]
         R --> Q{"Blocking review findings?"}
         Q -->|Valid and in scope| I
-        Q -->|No| V["Skill: verify<br/>Check original intent, behavior and regressions"]
+        Q -->|No| V["Skill: verify<br/>Check intent, behavior, regressions<br/>and capture UI evidence when feasible"]
         V --> T{"Verification successful?"}
         T -->|Failure| F["Skill: debug<br/>Diagnose root cause, test hypotheses and fixes"]
         F -->|Progress| I
@@ -73,7 +73,7 @@ flowchart TD
     T -->|Yes| U{"Human acceptance required?"}
     U -->|Yes| P["Human feedback or approval"]
     P -->|In-scope feedback| I
-    P -->|Approved| Z["Authorized delivery<br/>Local changes or pull request"]
+    P -->|Approved| Z["Authorized delivery<br/>Local changes or pull request<br/>UI images when supported and safe"]
     U -->|No| Z
     F -->|Stalled or unsafe| X["Escalate to user<br/>Evidence, options and recommendation"]
     Q -->|Repeated failure or scope change| X
@@ -137,6 +137,27 @@ Simple tasks remain proportionate; no extra mandatory agent, artifact or approva
 step is introduced. The [reasoning evaluations](evals/reasoning/README.md)
 provide paired defective and correct synthetic cases for measuring actual
 review and verification performance.
+
+### Visual evidence for UI pull requests
+
+UI-affecting work automatically attempts screenshots of the actual changed
+application when the environment supports safe rendering and capture.
+Prefer final screenshots of relevant screens/states; include comparable
+before/after images when readily available, or a short recording for motion
+when useful and supported. No new screenshot dependency is required.
+
+For an authorized UI PR, the primary agent includes a **Visual changes**
+section in the PR body with captioned, safely published images or accessible
+approved artifact links. It checks that the evidence matches the final
+reviewed revision and does not expose private data. Local/inline mode never
+authorizes uploads. Do not add screenshot binaries to source control solely
+for a PR or use unrelated hosts without authorization.
+
+Capture and publication are best-effort: if either is unavailable, explain
+what was attempted, why images could not be included and what was verified
+instead. Missing screenshots alone do not block delivery, but unmet required
+UI/runtime verification or human acceptance still does. Backend-only and
+other non-visual work do not need screenshots.
 
 ### Optional shared instructions
 

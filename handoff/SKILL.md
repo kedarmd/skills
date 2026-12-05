@@ -13,6 +13,7 @@ Transfer the minimum context the receiver needs, not a transcript. Identify purp
 - Objective and observable acceptance criteria; distinguish agreed requirements from proposals.
 - Scope, non-goals, approved decisions, constraints, established operating mode and its scope/source, explicit permissions, material unresolved decisions and activity readiness. Preserve the user's authority; the receiver must not treat the handoff as a new grant.
 - Relevant repository, branch/revision, working-tree status and artifact references; state unknowns rather than guessing.
+- For UI-affecting work, include available launch/preview instructions, changed screens/states, safe capture method, current visual evidence or its limitations, and applicable publication constraints. Share only artifacts the receiver is authorized to access; do not upload solely to make a handoff portable.
 - For continuation: actual progress, remaining work, meaningful failed approaches and verification limitations. For independent review: original requirements and exact diff/snapshot, not the implementer's verdict. For debugging: reproduction and evidence.
 
 Use the selected mode, not a new mode merely because the task became complex.
