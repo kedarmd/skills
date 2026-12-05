@@ -127,6 +127,17 @@ does not authorize execution unless conditional execution authority was already
 granted and its condition is satisfied. Automation is agent behavior guidance,
 not a scheduler or guarantee of background execution.
 
+### Review and verification quality
+
+For substantial or high-risk changes, implementation identifies critical invariants
+and observable acceptance evidence. Review independently traces affected paths
+across boundaries and challenges them with relevant adverse scenarios.
+Verification checks whether passing evidence could conceal a violated requirement.
+Simple tasks remain proportionate; no extra mandatory agent, artifact or approval
+step is introduced. The [reasoning evaluations](evals/reasoning/README.md)
+provide paired defective and correct synthetic cases for measuring actual
+review and verification performance.
+
 ### Optional shared instructions
 
 Review [instructions/AGENTS.md](instructions/AGENTS.md) and manually merge the relevant defaults into your agent's global instructions using its supported location (for example ~/.codex/AGENTS.md for Codex). Do not replace existing instructions blindly. The installer does not modify global instructions. The repository root AGENTS.md governs development of this collection, not your other projects. Skills include their own essential operating boundaries and work without the global file.
