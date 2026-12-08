@@ -1,7 +1,7 @@
 // Evaluator-side runner; an external adapter must provide isolation and model invocation.
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
@@ -17,12 +17,21 @@ for(const arm of config.arms){
   if(typeof arm.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(arm.id)||ids.has(arm.id)||typeof arm.model!=='string'||typeof arm.skillRef!=='string'||!Array.isArray(arm.argv)||!arm.argv.length||!arm.argv.every(x=>typeof x==='string'&&x.length)||!arm.argv[0].startsWith('/')) throw Error('Invalid arm; adapter executable must be absolute');
   ids.add(arm.id);
 }
+const selection=(key,allowed)=>{
+  const list=config[key]??allowed;
+  if(!Array.isArray(list)||!list.length||new Set(list).size!==list.length||list.some(x=>!allowed.includes(x))) throw Error('Invalid '+key);
+  return list;
+};
+const selectedCases=selection('cases',cases);
+const activities=selection('activities',['review','verify']);
+const count=config.repeats*selectedCases.length*variants.length*activities.length*config.arms.length;
+if(!Number.isSafeInteger(config.maxTrials)||config.maxTrials<count) throw Error('Explicit maxTrials must cover '+count+' invocations');
 const root=mkdtempSync(join(tmpdir(),'skill-eval-'));
 const jobs=[];
-for(let repeat=0;repeat<config.repeats;repeat++) for(const name of cases) for(const variant of variants) for(const activity of ['review','verify']) for(const arm of config.arms) jobs.push({repeat,name,variant,activity,arm});
+for(let repeat=0;repeat<config.repeats;repeat++) for(const name of selectedCases) for(const variant of variants) for(const activity of activities) for(const arm of config.arms) jobs.push({repeat,name,variant,activity,arm});
 for(let i=jobs.length-1;i>0;i--){const j=randomInt(i+1);[jobs[i],jobs[j]]=[jobs[j],jobs[i]];}
 console.log(root);
-writeFileSync(join(root,'manifest.json'),JSON.stringify({config,jobs:jobs.map(({arm,...j})=>({...j,arm:arm.id}))},null,2),{mode:0o600});
+writeFileSync(join(root,'manifest.json'),JSON.stringify({config:{...config,arms:config.arms.map(({argv,...arm})=>arm)},jobs:jobs.map(({arm,...j})=>({...j,arm:arm.id}))},null,2),{mode:0o600});
 for(const [i,job] of jobs.entries()){
   const workspace=join(root,'workspace-'+i);
   const output=join(root,'result-'+i+'.json');
