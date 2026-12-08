@@ -16,6 +16,10 @@ Copilot, and other agents implementing the open skills format.
 | [review](review/SKILL.md) | Lightweight independent local or PR review |
 | [verify](verify/SKILL.md) | Acceptance criteria, runtime evidence and regression checks |
 
+## Reliability tooling
+
+The [verify evidence collector](verify/references/mechanical-checks.md) records actual command results and rejects missing, failed or stale mechanical evidence. It is standalone and optional for small tasks; trusted CI or an outer runner is needed for hard enforcement. The [reasoning evaluation runner](evals/reasoning/runner.md) collects randomized, fresh-workspace comparisons through evaluator-provided isolated model adapters; outputs require independent scoring. No model reliability improvement is claimed until live evaluation.
+
 ## Adaptive engineering workflow
 
 Understand before acting, think together, execute autonomously, intervene when it matters. The seven engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation. Once execution is authorized, the primary agent automatically composes the remaining skills toward the goal; users do not need to invoke each step.
