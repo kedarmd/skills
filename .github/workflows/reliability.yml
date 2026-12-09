@@ -17,6 +17,7 @@ jobs:
       - run: node --test debug/tests/retries.test.mjs
       - run: node --check evals/reasoning/run.mjs
       - run: node --test evals/reasoning/tests/runner.test.mjs
+      - run: node --test retro/tests/report.test.mjs
       - name: Standalone installation smoke test
         run: |
           destination="$(mktemp -d)"
@@ -26,3 +27,5 @@ jobs:
           node --test "$destination/debug/tests/retries.test.mjs"
           test -f "$destination/correct/SKILL.md"
           test -f "$destination/discover/SKILL.md"
+          test -f "$destination/refactor/SKILL.md"
+          node --test "$destination/retro/tests/report.test.mjs"
