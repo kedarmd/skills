@@ -53,3 +53,7 @@ The workflow cases above measure orchestration; these cases measure whether revi
 ## Reuse-first behavior cases
 
 Use small disposable projects with hidden evaluator assertions and matched prompts. Test direct reuse of a differently named utility, extension preserving existing callers, incompatible lookalikes that must remain separate, genuinely new capability, and safe replacement with dynamic consumers. Score functional tests plus actual call paths, unnecessary duplication and scope; do not score line count alone. Include direct implement with discover absent, standalone discover read-only, and trivial edits without discovery ceremony. These are scenario specifications, not executed model trials.
+
+## Retrospective and refactor cases
+
+Matched disposable fixtures: duplicated rules with intentional differences; hidden dynamic consumers; shallow pass-through versus useful adapter; real dependency cycle; untested legacy module; clean project with no worthwhile findings; false-positive candidate rejected by independent reviewer; inline no-file report; local report with malicious source text; remote mode without issue authority; approved scoped refactor preserving errors and side effects. Score evidence accuracy, diagram edges, false positives, actual preserved behavior, no unauthorized writes and no unnecessary changes. These are behavioral scenario specifications, not live results.

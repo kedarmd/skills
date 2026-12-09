@@ -16,7 +16,13 @@ Copilot, and other agents implementing the open skills format.
 | [debug](debug/SKILL.md) | Evidence-driven diagnosis and bounded retries |
 | [review](review/SKILL.md) | Lightweight independent local or PR review |
 | [verify](verify/SKILL.md) | Acceptance criteria, runtime evidence and regression checks |
+| [retro](retro/SKILL.md) | Read-only codebase retrospective with offline interactive report |
+| [refactor](refactor/SKILL.md) | Incremental structural improvement with behavioral preservation |
 | [correct](correct/SKILL.md) | Convert concrete failures into reusable safeguards and evaluate the correction |
+
+## Codebase improvement workflow
+
+Use `retro` to investigate a scoped existing codebase, then `review` to challenge findings. The optional private offline HTML report supports filtering, evidence, before/after graphs and selection export. Use `brainstorm` for material decisions and `handoff` for explicitly authorized issues or local goals. Use `refactor` for structural changes, `debug`/`implement` for defects or new behavior. Refactor delegates execution to implement and requires baseline equivalence evidence. No automatic issue creation or backlog execution. See [report instructions](retro/references/report.md) and [upstream attribution](retro/CREDITS.md).
 
 ## Reliability tooling
 

@@ -1,0 +1,80 @@
+{
+  "project": "Example project (synthetic)",
+  "snapshot": "example-only",
+  "scope": "Order validation",
+  "limitations": "Illustrative fixture; not a real audit.",
+  "review": "independent",
+  "summary": "Consolidate equivalent rules only.",
+  "findings": [
+    {
+      "id": "R-01",
+      "title": "Duplicated validation",
+      "category": "DRY",
+      "priority": "high",
+      "status": "validated",
+      "problem": "Two callers repeat the same rule.",
+      "proposal": "Reuse one established rule.",
+      "benefit": "One place to maintain validation.",
+      "risk": "medium",
+      "effort": "low",
+      "evidence": [
+        {
+          "file": "src/a.ts",
+          "line": 12,
+          "observation": "Equivalent check in caller A."
+        },
+        {
+          "file": "src/b.ts",
+          "line": 8,
+          "observation": "Equivalent check in caller B."
+        }
+      ],
+      "acceptance": [
+        "Both callers preserve errors and outputs."
+      ],
+      "dependsOn": [],
+      "before": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Caller A",
+            "source": "src/a.ts:12"
+          },
+          {
+            "id": "b",
+            "label": "Caller B",
+            "source": "src/b.ts:8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "same rule",
+            "kind": "problem"
+          }
+        ]
+      },
+      "after": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Caller A"
+          },
+          {
+            "id": "b",
+            "label": "Shared rule"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "reuse",
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

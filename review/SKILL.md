@@ -12,6 +12,8 @@ Review read-only unless the user separately requests changes. Determine the requ
 
 Use original requirements, acceptance criteria and applicable project rules. Inspect affected code, callers, contracts, tests and context before judging. For delegated independent review, use a fresh context, with requirements and exact snapshot but without the implementer's verdict. Do not modify reviewed files. If only self-review is possible, label it honestly.
 
+For retrospective candidates, review the stated snapshot and scope without assuming a diff exists. Independently check evidence, actual consumers, claimed benefit, smaller alternatives, proposed diagram edges and preservation criteria; reject false positives and speculative churn. Return validated, unconfirmed or rejected per candidate with reasons. Validation grants no issue or implementation authority.
+
 ## Investigate behaviour, not just the diff
 
 For substantial or high-risk changes, use this compact reasoning pass; for simple changes, apply only the relevant parts directly. Do not require a separate plan, exhaustive checklist or extra agent.
