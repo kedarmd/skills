@@ -25,3 +25,4 @@ jobs:
           node --test "$destination/verify/tests/check.test.mjs"
           node --test "$destination/debug/tests/retries.test.mjs"
           test -f "$destination/correct/SKILL.md"
+          test -f "$destination/discover/SKILL.md"

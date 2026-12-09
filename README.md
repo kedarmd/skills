@@ -11,6 +11,7 @@ Copilot, and other agents implementing the open skills format.
 | [orient](orient/SKILL.md) | Mandatory intent, authority and operating mode check |
 | [brainstorm](brainstorm/SKILL.md) | Collaborative exploration, recommendations and decisions |
 | [handoff](handoff/SKILL.md) | Inline, local or authorized remote goal transfer |
+| [discover](discover/SKILL.md) | Read-only reuse-first capability discovery |
 | [implement](implement/SKILL.md) | Autonomous scoped implementation and validation |
 | [debug](debug/SKILL.md) | Evidence-driven diagnosis and bounded retries |
 | [review](review/SKILL.md) | Lightweight independent local or PR review |
@@ -25,7 +26,7 @@ The [retry ledger](debug/references/retry-ledger.md) counts recorded failures an
 
 ## Adaptive engineering workflow
 
-Understand before acting, think together, execute autonomously, intervene when it matters. The seven engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation. Once execution is authorized, the primary agent automatically composes the remaining skills toward the goal; users do not need to invoke each step.
+Understand before acting, think together, execute autonomously, intervene when it matters. The engineering skills are independently usable; no onboarding, external skill dependency, memory service or orchestration runtime. Brainstorm when direction is uncertain, implement directly when clear, and hand off only when needed. Review/debug/verify can be used standalone or during implementation. Once execution is authorized, the primary agent automatically composes the remaining skills toward the goal; users do not need to invoke each step.
 
 Every engineering skill establishes or reuses orientation before proceeding. Choose or inherit an operating mode at the start; ask once if it is undecided and coordination matters (including substantive brainstorming). For clear low-risk work, default safely to inline without a question. Keep the selected mode throughout the session/delegation unless explicitly changed. An explicitly configured project preference may apply to future sessions if available; no hidden persistence is assumed.
 
@@ -67,8 +68,9 @@ flowchart TD
     B -->|Standalone task| S["Requested skill only<br/>handoff, debug, review or verify"]
 
     subgraph EXEC["Automatic execution loop — owned by implement"]
-        I["Skill: implement<br/>Scoped discovery, code, tests and safe cleanup"]
-        I --> R["Skill: review<br/>Inspect diff for defects and regressions"]
+        I["Skill: implement<br/>Own scoped execution and delivery"]
+        I --> DS["Skill: discover<br/>Reuse-first before substantive new logic"]
+        DS --> R["Skill: review<br/>Inspect diff for defects and regressions"]
         R --> Q{"Blocking review findings?"}
         Q -->|Valid and in scope| I
         Q -->|No| V["Skill: verify<br/>Check original intent, behavior and regressions"]
@@ -92,7 +94,7 @@ flowchart TD
     classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef delivery fill:#dcfce7,stroke:#16a34a,color:#14532d
     class A,P0,W,P,X human
-    class O,C,H,I,R,V,F,S skill
+    class O,C,H,I,DS,R,V,F,S skill
     class Z,K delivery
 ```
 
@@ -106,7 +108,7 @@ sufficiently clear goal and authorization. A transition from discussion to
 implementation, or a material intent conflict, refreshes the affected
 orientation. The primary agent owns all user questions.
 
-The `implement` skill owns the execution loop: it automatically uses or delegates review,
+The `discover` skill owns task-specific reuse analysis; implement invokes it before substantive new logic (or applies equivalent checks directly). The `implement` skill owns the execution loop: it automatically uses or delegates review,
 verification and debugging as needed. Independent review is performed in a
 fresh context when warranted and available; otherwise self-review is disclosed.
 The shared engineering instructions apply throughout, including YAGNI,
@@ -234,6 +236,7 @@ instructions/AGENTS.md # optional global engineering defaults
 orient/SKILL.md       # intent, authority and mode
 brainstorm/SKILL.md   # collaborative exploration
 handoff/SKILL.md      # goal transfer
+discover/SKILL.md     # reuse-first discovery
 implement/SKILL.md    # execution ownership
 debug/SKILL.md        # bounded diagnosis and recovery
 review/SKILL.md       # independent code review

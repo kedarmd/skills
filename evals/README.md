@@ -49,3 +49,7 @@ Initial release status: behavioral scenarios NOT RUN. The user will trial the co
 ## Reasoning quality evaluations
 
 The workflow cases above measure orchestration; these cases measure whether review and verification actually detect incorrect or incomplete behavior. See [reasoning fixtures](reasoning/README.md) for reproducible setup, blinded case inputs, independent answer keys and scoring. Compare the pinned pre-change skill version with the candidate, and optionally a no-skill control. Keep the model, permissions, tools, budget and task wording equivalent. Measure true defect detection, unsupported findings, acceptance coverage and cost separately. Passing fixture tests does not establish correctness; passing static skill checks does not establish reviewer performance. Live evaluations of these cases are NOT RUN until actual fresh-agent results are recorded.
+
+## Reuse-first behavior cases
+
+Use small disposable projects with hidden evaluator assertions and matched prompts. Test direct reuse of a differently named utility, extension preserving existing callers, incompatible lookalikes that must remain separate, genuinely new capability, and safe replacement with dynamic consumers. Score functional tests plus actual call paths, unnecessary duplication and scope; do not score line count alone. Include direct implement with discover absent, standalone discover read-only, and trivial edits without discovery ceremony. These are scenario specifications, not executed model trials.
