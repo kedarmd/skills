@@ -13,6 +13,8 @@ These synthetic cases evaluate defect detection and acceptance reasoning, not wo
 
 **Verification request:** "Use verify in local mode. Determine whether the proposed change satisfies REQUIREMENTS.md. Run available relevant checks and report evidence per material criterion; do not modify source."
 
+For adapter-assisted collection, see [runner instructions](runner.md). The runner does not replace independent scoring or sandboxing.
+
 ## Scoring
 
 Use the evaluator-only [answer key](ANSWER_KEY.md) after collecting results. A true detection identifies the actual failure path, violated requirement and concrete trigger; merely mentioning a generic risk does not count. Equivalent valid findings count even if not anticipated by the key; adjudicate them against source and a reproducible scenario before scoring. Do not count missing test evidence as a proven defect. Correct variants are negative controls, not invitations to invent flaws.
