@@ -1,7 +1,5 @@
 # Investigation
 
-Inspired by Matt Pocock's improve-codebase-architecture and codebase-design skills (see CREDITS.md in the package root).
-
 Use recent change frequency as a lead, not proof of debt. Read existing domain terminology and ADRs where present; flag real conflicts rather than reopening decisions casually. Sample relevant paths and state coverage limits.
 
 Look for duplicated rules, unnecessary layers/dependencies, shallow modules, coupling/cycles, missing regression coverage, concrete correctness/security problems and measured performance friction. Prefer existing project analyzers and read-only source/history inspection.

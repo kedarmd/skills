@@ -22,7 +22,7 @@ Copilot, and other agents implementing the open skills format.
 
 ## Codebase improvement workflow
 
-Use `retro` to investigate a scoped existing codebase, then `review` to challenge findings. The optional private offline HTML report supports filtering, evidence, before/after graphs and selection export. Use `brainstorm` for material decisions and `handoff` for explicitly authorized issues or local goals. Use `refactor` for structural changes, `debug`/`implement` for defects or new behavior. Refactor delegates execution to implement and requires baseline equivalence evidence. No automatic issue creation or backlog execution. See [report instructions](retro/references/report.md) and [upstream attribution](retro/CREDITS.md).
+Use `retro` to investigate a scoped existing codebase, then `review` to challenge findings. The optional private offline HTML report supports filtering, evidence, before/after graphs and selection export. Use `brainstorm` for material decisions and `handoff` for explicitly authorized issues or local goals. Use `refactor` for structural changes, `debug`/`implement` for defects or new behavior. Refactor delegates execution to implement and requires baseline equivalence evidence. No automatic issue creation or backlog execution. See [report instructions](retro/references/report.md).
 
 ## Reliability tooling
 
@@ -273,3 +273,12 @@ Add a skill as a new top-level dir with a `SKILL.md` (frontmatter `name`
 + `description`). Anything the skill needs at runtime goes inside its dir;
 anything only that skill loads (stages, templates, schemas) must NOT be
 named `SKILL.md`, or other agents will list it as a standalone skill.
+
+## Credits
+
+Inspired by Matt Pocock's MIT-licensed skills, pinned at [1fffdf0c54d934d4cde43044cdf7477ec5284dfd](https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd):
+- skills/engineering/improve-codebase-architecture/SKILL.md
+- skills/engineering/improve-codebase-architecture/HTML-REPORT.md
+- skills/engineering/codebase-design/SKILL.md
+
+Adapted concepts: history-led scoping, deep modules, deletion test, before/after visual candidates. Original local implementation uses structured data, offline rendering, independent review and existing authority/handoff contracts. No upstream runtime dependency. See [upstream MIT license](retro/LICENSE.upstream).
