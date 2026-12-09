@@ -15,10 +15,13 @@ Copilot, and other agents implementing the open skills format.
 | [debug](debug/SKILL.md) | Evidence-driven diagnosis and bounded retries |
 | [review](review/SKILL.md) | Lightweight independent local or PR review |
 | [verify](verify/SKILL.md) | Acceptance criteria, runtime evidence and regression checks |
+| [correct](correct/SKILL.md) | Convert concrete failures into reusable safeguards and evaluate the correction |
 
 ## Reliability tooling
 
 The [verify evidence collector](verify/references/mechanical-checks.md) records actual command results and rejects missing, failed or stale mechanical evidence. It is standalone and optional for small tasks; trusted CI or an outer runner is needed for hard enforcement. The [reasoning evaluation runner](evals/reasoning/runner.md) collects randomized, fresh-workspace comparisons through evaluator-provided isolated model adapters; outputs require independent scoring. No model reliability improvement is claimed until live evaluation.
+
+The [retry ledger](debug/references/retry-ledger.md) counts recorded failures and escalation states without a service. [Real-world benchmark protocol](evals/real-world/README.md) keeps evaluator data separate from installable skills.
 
 ## Adaptive engineering workflow
 

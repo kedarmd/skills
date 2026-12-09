@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test verify/tests/check.test.mjs
+      - run: node --test debug/tests/retries.test.mjs
       - run: node --check evals/reasoning/run.mjs
       - run: node --test evals/reasoning/tests/runner.test.mjs
       - name: Standalone installation smoke test
@@ -22,3 +23,5 @@ jobs:
           trap 'rm -rf "$destination"' EXIT
           bash install.sh --local --dir "$destination"
           node --test "$destination/verify/tests/check.test.mjs"
+          node --test "$destination/debug/tests/retries.test.mjs"
+          test -f "$destination/correct/SKILL.md"

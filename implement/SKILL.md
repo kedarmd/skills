@@ -17,6 +17,14 @@ Own the outcome, not just the plan. Automatically compose review, verify and deb
 - When replacing code, verify the replacement then check references, dynamic registration, config/flags, external APIs, data/migrations, platform variants, build/CI and intentional fallbacks before removing obsolete code/dependencies. Remove safely within scope, retain uncertain consumers and report why. Do not undertake unrelated refactors. Remove temporary instrumentation and abandoned fixes.
 - Use debug for meaningful failures if available; otherwise reproduce, hypothesize, make a targeted change and retest. Reassess after the second failed meaningful attempt on the same objective; escalate by the third unsuccessful attempt or earlier if no new evidence, unsafe workaround or material decision. Stop repeated review/fix loops after two cycles without meaningful improvement. Do not retry blindly or evade limits by renaming the problem. Continue independent work when safe.
 
+### Boundary and capability checks
+
+Before consequential edits, inventory affected entry points, shared consumers, established behavior and required runtime capabilities using existing project commands and read-only discovery. Compare a narrow fix with any broader architectural alternative. Prefer the narrowest solution that satisfies the actual goal; if shared behavior, public contracts, data exposure or failure policy would materially change outside agreed scope, obtain authority before making that change. A generalization is not automatically authorized.
+
+Probe required runtime dependencies early using safe, representative checks (actual availability, not merely a configured name). Missing capability blocks only dependent acceptance criteria; continue independent authorized work. Do not weaken security or replace a required live check with a mock.
+
+Before delivery compare the actual changed files and consumers with the intended scope. For changed shared behavior, test at least one unaffected consumer or preserved invariant and, where relevant, the affected workload's performance. Report unexplained changes and limitations. No mandatory new project artifacts.
+
 ## Review and verify
 
 - Self-review the actual diff for correctness, regressions, scope, maintainability and safe removal. For substantial, high-risk or explicitly requested independent review, delegate to a fresh read-only reviewer with the original goal, exact revision/diff and mode, not your conclusions. Use review/verify skills if available; otherwise independently derive invariants, trace affected paths end to end, challenge them with relevant adverse states and assess whether tests could pass despite a violation. Do not give independent reviewers your conclusions or preselect only successful evidence. If independent delegation is unavailable, report self-review as such; do not claim independence or waive a required gate.
