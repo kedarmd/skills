@@ -282,3 +282,7 @@ Inspired by Matt Pocock's MIT-licensed skills, pinned at [1fffdf0c54d934d4cde430
 - skills/engineering/codebase-design/SKILL.md
 
 Adapted concepts: history-led scoping, deep modules, deletion test, before/after visual candidates. Original local implementation uses structured data, offline rendering, independent review and existing authority/handoff contracts. No upstream runtime dependency. See [upstream MIT license](retro/LICENSE.upstream).
+
+## Visual evidence for UI pull requests
+
+For user-visible changes, verify attempts actual rendered screenshots (before/after when feasible); implement includes safe accessible captioned evidence in authorized PRs. Missing capture or upload is disclosed, not fabricated; required visual acceptance remains mandatory. Non-UI changes need no screenshots.

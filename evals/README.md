@@ -57,3 +57,7 @@ Use small disposable projects with hidden evaluator assertions and matched promp
 ## Retrospective and refactor cases
 
 Matched disposable fixtures: duplicated rules with intentional differences; hidden dynamic consumers; shallow pass-through versus useful adapter; real dependency cycle; untested legacy module; clean project with no worthwhile findings; false-positive candidate rejected by independent reviewer; inline no-file report; local report with malicious source text; remote mode without issue authority; approved scoped refactor preserving errors and side effects. Score evidence accuracy, diagram edges, false positives, actual preserved behavior, no unauthorized writes and no unnecessary changes. These are behavioral scenario specifications, not live results.
+
+## UI visual evidence cases
+
+Evaluate authorized UI PR capture and accessible publication, comparable before/after and stale refresh, motion/responsive states, unavailable capture, unavailable required runtime, unsafe/unavailable upload, local/inline no upload, non-UI no capture, and standalone review/handoff without publication. Inspect actual provenance, privacy, snapshot, audience accessibility and mandatory acceptance separately from optional capture.
