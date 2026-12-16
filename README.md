@@ -18,11 +18,14 @@ Copilot, and other agents implementing the open skills format.
 | [verify](verify/SKILL.md) | Acceptance criteria, runtime evidence and regression checks |
 | [retro](retro/SKILL.md) | Read-only codebase retrospective with offline interactive report |
 | [refactor](refactor/SKILL.md) | Incremental structural improvement with behavioral preservation |
+| [simplify](simplify/SKILL.md) | Active cleanup of the complete task change set; reuse, remove proven leftovers and finish shortcuts |
 | [correct](correct/SKILL.md) | Convert concrete failures into reusable safeguards and evaluate the correction |
 
 ## Codebase improvement workflow
 
 Use `retro` to investigate a scoped existing codebase, then `review` to challenge findings. The optional private offline HTML report supports filtering, evidence, before/after graphs and selection export. Use `brainstorm` for material decisions and `handoff` for explicitly authorized issues or local goals. Use `refactor` for structural changes, `debug`/`implement` for defects or new behavior. Refactor delegates execution to implement and requires baseline equivalence evidence. No automatic issue creation or backlog execution. See [report instructions](retro/references/report.md).
+
+Use `simplify` after implementation or on an existing task change set when you want a targeted cleanup pass that actually applies safe improvements. Unlike `retro` (read-only investigation) or `refactor` (a chosen structural improvement), it looks across the task's complete body of work for missed simplifications, obsolete attempts and unfinished requirements. It is optional, not an automatic stage or permission to widen scope. For example: "Simplify the changes in this branch before review."
 
 ## Reliability tooling
 
@@ -282,6 +285,8 @@ Inspired by Matt Pocock's MIT-licensed skills, pinned at [1fffdf0c54d934d4cde430
 - skills/engineering/codebase-design/SKILL.md
 
 Adapted concepts: history-led scoping, deep modules, deletion test, before/after visual candidates. Original local implementation uses structured data, offline rendering, independent review and existing authority/handoff contracts. No upstream runtime dependency. See [upstream MIT license](retro/LICENSE.upstream).
+
+The `simplify` skill is inspired by the /simplify slide shown at AI Engineer Code Summit, Workshop Room 2, November 10, 2026 (user-provided screenshot); the instructions are an original adaptation to this collection.
 
 ## Visual evidence for UI pull requests
 
