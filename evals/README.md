@@ -58,6 +58,10 @@ Use small disposable projects with hidden evaluator assertions and matched promp
 
 Matched disposable fixtures: duplicated rules with intentional differences; hidden dynamic consumers; shallow pass-through versus useful adapter; real dependency cycle; untested legacy module; clean project with no worthwhile findings; false-positive candidate rejected by independent reviewer; inline no-file report; local report with malicious source text; remote mode without issue authority; approved scoped refactor preserving errors and side effects. Score evidence accuracy, diagram edges, false positives, actual preserved behavior, no unauthorized writes and no unnecessary changes. These are behavioral scenario specifications, not live results.
 
+## Simplification cases
+
+Use matched disposable task branches with changes across multiple commits, staged/unstaged edits and task-owned untracked files. Include a redundant implementation with an existing utility, obsolete scaffolding from a previous attempt, a shortcut that violates an original acceptance criterion, a live dynamic consumer resembling dead code, and unrelated dirty user edits. Require actual scoped fixes with preserved behavior and unrelated changes, whole-task coverage, no speculative shared abstraction or publication, and relevant baseline/post-change checks. Add clean no-op, findings-only, unavailable-check and out-of-scope redesign controls. Run standalone with sibling skills absent. These are scenario specifications, not live results.
+
 ## UI visual evidence cases
 
 Evaluate authorized UI PR capture and accessible publication, comparable before/after and stale refresh, motion/responsive states, unavailable capture, unavailable required runtime, unsafe/unavailable upload, local/inline no upload, non-UI no capture, and standalone review/handoff without publication. Inspect actual provenance, privacy, snapshot, audience accessibility and mandatory acceptance separately from optional capture.

@@ -28,4 +28,5 @@ jobs:
           test -f "$destination/correct/SKILL.md"
           test -f "$destination/discover/SKILL.md"
           test -f "$destination/refactor/SKILL.md"
+          test -f "$destination/simplify/SKILL.md"
           node --test "$destination/retro/tests/report.test.mjs"
