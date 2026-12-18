@@ -22,9 +22,11 @@ Produce polished 1080p60 / 4K videos using the shared toolkit at `/home/kedarmd/
 
 ## Stage 0 · Intake & Clarification
 1. Identify the **template** from `/home/kedarmd/dev/video-studio/templates/`:
+   - `tech-explainer`: Motion-graphics explainer (EffectCraft per-element animated layers + PyCairo diagrams + SoundCraft SFX/ambient bed, optional voiceover/PiP, no OBS capture). Never bake entire slides into flat opaque PNGs or add bottom progress bars.
    - `talking-head`: Camera clip(s) + EffectCraft intro/outro + lower-thirds + SoundCraft vocal chain (`eq_7band`, `compressor`, `de_esser`, ducked ambient bed).
    - `product-demo`: Live app/browser OBS (`x264_lowcpu`) per-scene capture + zooms + privacy blur + callouts + synced SFX.
    - `tech-explainer-pip`: Animated EffectCraft/Cairo concept diagrams + code/terminal + rounded PiP talking head (`V3`) + vocal/SFX mix.
+2. Check `<project_dir>/inputs/` for user-uploaded documents, images, audio, or video assets and incorporate them.
 2. Clarify only what is missing:
    - Source media (existing camera/screen files vs. live capture target).
    - Audio mode (talking head, voiceover, or SFX + music only).
