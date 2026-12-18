@@ -185,6 +185,13 @@ Install somewhere else with `--dir`:
 curl -fsSL https://raw.githubusercontent.com/kedarmd/skills/main/install.sh | bash -s -- --dir ~/.codex/skills
 ```
 
+Install only specific skill(s) by passing their names (or `--skill NAME`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kedarmd/skills/main/install.sh | bash -s -- pr-review design-engineer
+curl -fsSL https://raw.githubusercontent.com/kedarmd/skills/main/install.sh | bash -s -- --dir ~/.codex/skills pr-review
+```
+
 Known target dirs (all observed/working as plain `SKILL.md` dirs; point
 `--dir` at whichever your agent reads):
 
@@ -204,6 +211,7 @@ From a local checkout (includes uncommitted changes, best for iterating):
 
 ```bash
 bash install.sh --local --dir ~/.agents/skills
+bash install.sh --local --dir ~/.agents/skills pr-review debug
 bash install.sh --local --source /path/to/skills --dir ~/.codex/skills
 ```
 
