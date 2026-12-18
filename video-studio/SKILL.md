@@ -7,6 +7,11 @@ description: Agent-agnostic video production workflow using OBS, EffectCraft, So
 
 Produce polished 1080p60 / 4K videos using the shared toolkit at `/home/kedarmd/dev/video-studio/`.
 
+The workflow uses OBS Studio, Python/FFmpeg, and three [ArtCraft](https://getartcraft.com/) apps:
+- **EffectCraft** — clean-room implementation of Adobe After Effects (motion graphics & compositing)
+- **SoundCraft** — clean-room implementation of Avid Pro Tools (multi-track audio & SFX mixing)
+- **FilmCraft** — clean-room implementation of Adobe Premiere Pro (non-linear timeline assembly & export)
+
 ## Core Rules
 1. **Strict Project Isolation**: Every project is 100% self-contained inside its own `~/Videos/studio-projects/<slug>/` (`scenes/`, `graphics/`, `audio/`, `verify/`, `export/`). Enforced by `lib/pipeline.py`. **NEVER** reuse, copy, or reference media from other projects or `/home/kedarmd/Videos/momentum-intro*` unless the user explicitly passes that path as `media_path`.
 2. **Always start at Stage 0 (Intake & Template Selection)** unless the user explicitly specifies a template and all inputs.
