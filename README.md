@@ -8,6 +8,7 @@ Copilot, and other agents implementing the open skills format.
 |---|---|
 | [pr-review](pr-review/SKILL.md) | Rigorous, evidence-based review of a PR, commit range, or local changes via `git` + `gh`, with a self-contained HTML report |
 | [design-engineer](design-engineer/SKILL.md) | Tool-agnostic product UI design and design-system governance for new and existing products, with approval gates and layout verification |
+| [video-studio](video-studio/SKILL.md) | Agent-agnostic video production workflow using OBS, EffectCraft, SoundCraft, FilmCraft, and Python/FFmpeg with deterministic stage quality gates |
 | [orient](orient/SKILL.md) | Mandatory intent, authority and operating mode check |
 | [brainstorm](brainstorm/SKILL.md) | Collaborative exploration, recommendations and decisions |
 | [handoff](handoff/SKILL.md) | Inline, local or authorized remote goal transfer |
